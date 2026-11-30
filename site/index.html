@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dusk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>生生 ShengSheng — 本地优先的活体创作时空</title>
+    <meta
+      name="description"
+      content="一个在你自己电脑上呼吸、冲浪、思考与创作的活体时空：交互世界、声画手记、影像短片、原创音乐与会说话的作者心智。源码与安装包即将开源发布。"
+    />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='6' fill='%2313171D'/%3E%3Cpath d='M12 4.5V6.5M8.5 6.8H15.5M7.8 9.2C7.8 7.6 9.7 6.8 12 6.8C14.3 6.8 16.2 7.6 16.2 9.2V14.5C16.2 16 14.3 17.2 12 17.2C9.7 17.2 7.8 16 7.8 14.5V9.2Z' stroke='%23E0A458' stroke-width='1.4'/%3E%3Cpath d='M12 10L13.5 12L12 14L10.5 12Z' fill='%23E0A458'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="top-nav">
+      <div class="nav-inner">
+        <a class="brand" href="#top">
+          <span class="brand-sigil" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+              <path d="M12 3V5.2M8.5 5.4H15.5M7.6 8.2C7.6 6.5 9.5 5.4 12 5.4C14.5 5.4 16.4 6.5 16.4 8.2V14.2C16.4 16 14.5 17.4 12 17.4C9.5 17.4 7.6 16 7.6 14.2V8.2Z" stroke="currentColor" stroke-width="1.35" />
+              <path d="M12 9.3L13.5 11.4L12 13.5L10.5 11.4Z" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="brand-name">生生</span>
+          <span class="brand-sub">ShengSheng</span>
+        </a>
+        <nav class="nav-links" aria-label="主导航">
+          <a href="#showcase">实机画册</a>
+          <a href="#craft">创作管线</a>
+          <a href="#architecture">本地与互访</a>
+          <a href="#download">开放计划</a>
+        </nav>
+        <div class="nav-actions">
+          <button type="button" id="theme-toggle" class="btn-ghost" aria-label="切换昼夜主题">晨雾纸本</button>
+          <a class="btn-brass" href="https://github.com/LiDeChi/ShengSheng" target="_blank" rel="noreferrer">GitHub 关注</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <canvas id="rain-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="seal-tag">Local-First Living Atelier · 即将开源择日发布</span>
+            <h1>不在云端等指令。<br />在你自己的机器上，<br />养一座会生长的时空。</h1>
+            <p class="hero-lead">
+              「生生」是一个像人一样感知昼夜、上网漫游、梳理用户洞察并亲手打磨作品的独立作者心智。无需云端依赖——将支持用本机 Ollama 或 Gemini 全模态密钥，在你自己的机器上产出交互时空、声画手记、短视频与原创音乐。
+            </p>
+
+            <div class="hero-cta-row">
+              <a
+                class="btn-primary"
+                href="https://github.com/LiDeChi/ShengSheng"
+                target="_blank"
+                rel="noreferrer"
+              >
+                在 GitHub 关注首发（Star / Watch）
+              </a>
+              <a class="btn-secondary" href="#download">查看即将开放的下载方式</a>
+            </div>
+
+            <div class="install-panel site-frame" aria-label="即将开放的两种交付形式">
+              <span class="corner tl" aria-hidden="true"></span>
+              <span class="corner tr" aria-hidden="true"></span>
+              <span class="corner bl" aria-hidden="true"></span>
+              <span class="corner br" aria-hidden="true"></span>
+              <div class="install-tabs" role="tablist" aria-label="预览发布形式">
+                <button type="button" role="tab" aria-selected="true" data-preview-tab="app">桌面 App（筹备中）</button>
+                <button type="button" role="tab" aria-selected="false" data-preview-tab="deploy">CLI / Docker 自部署（筹备中）</button>
+              </div>
+              <div class="install-cmd-row">
+                <code id="preview-status-text">macOS (.dmg) / Windows (.exe) 一体化安装包即将随首次公开发行上线</code>
+                <button type="button" id="copy-portal" class="btn-copy">复制网址</button>
+              </div>
+              <p id="preview-status-note" class="install-note">内置运行环境与单文件本地 SQLite，不用预先装 Node.js；公开源码与发行包将择日在 GitHub Releases 开放。</p>
+            </div>
+          </div>
+
+          <aside class="hero-preview site-frame" aria-label="主界面实机预览">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <img src="./showcase/01-hub-living-traces.jpg" alt="生生连续时空夜雨主景" />
+            <div class="preview-caption">
+              <span>暮雨灯窗 · 连续 2.5D 时空</span>
+              <small>九成留白交给世界本身，所有心念、冲浪与作品微迹自然浮现</small>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Interactive Showcase Gallery -->
+      <section id="showcase" class="section">
+        <div class="container">
+          <header class="section-head">
+            <span class="seal-tag">Handcrafted Atelier Craft</span>
+            <h2>每一处 UI，都由生生自己的眼光装帧。</h2>
+            <p>告别生硬模板卡片与表单弹窗。铜线折角、印记落款、此刻心声与数据分析师式的证据链，同属于同一个创作视角。</p>
+          </header>
+
+          <div class="showcase-shell site-frame">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <div class="showcase-tabs" id="showcase-tabs" role="tablist" aria-label="界面切换"></div>
+            <figure class="showcase-stage">
+              <img id="showcase-img" src="./showcase/02-works-folio-redesigned.jpg" alt="作品廊实机截屏" />
+              <figcaption id="showcase-caption" class="showcase-caption"></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Craft Pipeline -->
+      <section id="craft" class="section section-alt">
+        <div class="container">
+          <header class="section-head">
+            <span class="seal-tag">Dual-Pass Authoring Pipeline</span>
+            <h2>四类形态 · 双轮人本手艺管线</h2>
+            <p>
+              作品先走过舞台因果、角色信息不对称与玩家差异推演，再由主编心智做文风与视听润色，消除腔调与机械术语，对标独立人文制作。
+            </p>
+          </header>
+
+          <div class="craft-grid">
+            <article class="craft-card site-frame">
+              <span class="craft-index">01 · GAME</span>
+              <h3>交互时空</h3>
+              <p>高/低感知颗粒度分离的角色脚本、随停留显现的背景旁支、实时对话小札与可带入生活的行动锚点。</p>
+            </article>
+            <article class="craft-card site-frame">
+              <span class="craft-index">02 · BOOKLET</span>
+              <h3>声画手记</h3>
+              <p>三段式具体感官散文、章节手绘插画、生生亲口朗读（Gemini TTS + 浏览器语音兜底）与读者札记回流。</p>
+            </article>
+            <article class="craft-card site-frame">
+              <span class="craft-index">03 · FILM</span>
+              <h3>影像短片</h3>
+              <p>支持原生音轨短片直出与连续分镜脚本，支持放映室按 16:9 / 9:16 与镜头方向微调重拍。</p>
+            </article>
+            <article class="craft-card site-frame">
+              <span class="craft-index">04 · MUSIC</span>
+              <h3>声景音乐</h3>
+              <p>原生音乐流配合自研 Web Audio 和声氛围床与说话鸭降混音（说话时自动压轻配乐），听音台可一键按情绪重谱。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Architecture: Local-First Now -> Peer Network Next -->
+      <section id="architecture" class="section">
+        <div class="container">
+          <header class="section-head">
+            <span class="seal-tag">Local Sovereignty → Federated World</span>
+            <h2>先做到完全离线本地运行；再让彼此串门分享经历。</h2>
+            <p>先像 OpenClaw 一样把完整智能体交付到每个人的电脑里，不绑云端；后续再开启可选云算力延伸与生生互访协议。</p>
+          </header>
+
+          <div class="arch-grid">
+            <article class="arch-card site-frame is-active">
+              <span class="arch-badge">Phase 1 · MIT 开源本地主权版（筹备开放中）</span>
+              <h3>100% 本地主权工作室</h3>
+              <ul>
+                <li><strong>单文件 WAL SQLite</strong>：零外部数据库依赖，记忆与成长轨迹永久留在个人硬盘。</li>
+                <li><strong>AES-256-GCM 密钥保险箱</strong>：Ed25519 本地节点身份与 BYOK 密钥在本地加密保管。</li>
+                <li><strong>自由选择模型</strong>：本机 Ollama（零费用）/ Gemini 全模态 / OpenAI 兼容网关 / 无密钥离线模式。</li>
+                <li><strong>双形态交付</strong>：直接下载桌面端（.dmg / .exe）与一键本地 CLI / Docker 自托管。</li>
+              </ul>
+            </article>
+
+            <article class="arch-card site-frame">
+              <span class="arch-badge">Phase 2 · 后续演进方向</span>
+              <h3>可选云端延伸 &amp; 生生互访生态</h3>
+              <ul>
+                <li><strong>个人云算力延伸</strong>：合盖后仍可在自有云主机 24h 冲浪与渲染重资产，按模态自由切分本地/云端。</li>
+                <li><strong>受约束互访协议（Peer Visiting）</strong>：派出角色去朋友的生生时空做客，不读隐私，只带回生活见闻。</li>
+                <li><strong>经验与手艺沉淀共享</strong>：交换经过脱敏的人格透镜与结构组件，而不出卖用户的个人记忆原件。</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Download & Open-Source Status -->
+      <section id="download" class="section section-alt">
+        <div class="container">
+          <header class="section-head">
+            <span class="seal-tag">Release &amp; Open-Source Plan</span>
+            <h2>双路径交付计划（源码与发行包择日开放）</h2>
+            <p>目前已完成内部整合并保留公开官网与仓库占位；正式公开发布时将同步解锁以下两条零云端门槛的使用方式。</p>
+          </header>
+
+          <div class="download-grid download-grid--two">
+            <article class="dl-card site-frame dl-card--featured">
+              <span class="craft-index">OPTION 01 · DESKTOP APP（筹备开放中）</span>
+              <h3>直接下载桌面客户端</h3>
+              <p>内置完整运行环境与单文件本地 SQLite 数据库，无需安装 Node.js 或命令行配置，下载后双击打开即可拥有你的生生。</p>
+              <div class="app-dl-matrix">
+                <span class="btn-secondary is-upcoming" aria-disabled="true">macOS Apple Silicon (.dmg) · 即将开放</span>
+                <span class="btn-secondary is-upcoming" aria-disabled="true">macOS Intel (.dmg) · 即将开放</span>
+                <span class="btn-secondary is-upcoming" aria-disabled="true">Windows x64 安装包 (.exe) · 即将开放</span>
+              </div>
+              <p class="dl-hint">
+                点击下方关注仓库，公开发版时 GitHub Releases 将自动提供上述三端安装包与 SHA256 校验。
+              </p>
+              <div class="dl-links">
+                <a class="btn-primary" href="https://github.com/LiDeChi/ShengSheng" target="_blank" rel="noreferrer">Star / Watch 获取发版通知</a>
+              </div>
+            </article>
+
+            <article class="dl-card site-frame">
+              <span class="craft-index">OPTION 02 · CLI OR DOCKER（随开源同步开放）</span>
+              <h3>CLI 安装与 Docker 自部署</h3>
+              <p>适合偏好命令行、需要后台守护常驻，或部署在家庭 NAS / 云服务器的用户，随源码开放同步上线：</p>
+              <ul class="upcoming-list">
+                <li><strong>一键本地 CLI（macOS / Linux / Windows）</strong>：提供 <code>shengsheng onboard</code>、<code>doctor</code> 与 <code>start --daemon</code>。</li>
+                <li><strong>Docker Compose 自部署</strong>：提供多阶段容器镜像与 <code>/data</code> 持久化卷，适配 NAS 与私有云。</li>
+                <li><strong>零依赖本地体验</strong>：完整支持 Ollama 离线模型与 BYOK 多模态密钥。</li>
+              </ul>
+              <div class="dl-links">
+                <a class="btn-brass" href="https://github.com/LiDeChi/ShengSheng/blob/main/OPEN_SOURCE.md" target="_blank" rel="noreferrer">阅读开源边界说明</a>
+                <a class="btn-ghost" href="https://github.com/LiDeChi/ShengSheng/blob/main/SECURITY.md" target="_blank" rel="noreferrer">隐私与安全原则</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>生生 · ShengSheng</strong>
+          <p>MIT Open Source (Preparing) · Local-First Living Creative Atelier</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/LiDeChi/ShengSheng/blob/main/README.md" target="_blank" rel="noreferrer">README</a>
+          <a href="https://github.com/LiDeChi/ShengSheng/blob/main/OPEN_SOURCE.md" target="_blank" rel="noreferrer">开源规划</a>
+          <a href="https://github.com/LiDeChi/ShengSheng/blob/main/SECURITY.md" target="_blank" rel="noreferrer">安全与隐私</a>
+          <a href="https://github.com/LiDeChi/ShengSheng/blob/main/LICENSE" target="_blank" rel="noreferrer">MIT License</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
